@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>직장인 협업 정밀 HEXACO 진단 | by SIO Co., Ltd.</title>
+  <meta name="description" content="정직·겸손(H)을 포함한 6대 성격 요인으로 일터에서의 신뢰, 소통, 실행, 혁신 스타일을 분석하는 60문항 정밀 HEXACO 진단 (by SIO Co., Ltd.)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="직장인 협업 정밀 HEXACO 진단 (60문항)" />
+  <meta property="og:description" content="6각형 레이더 차트부터 나의 협업 페르소나, 동료용 업무 사용설명서, 팀 시너지 궁합까지! | by SIO Co., Ltd." />
+  <meta name="theme-color" content="#4338ca" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --primary: #4338ca;
+      --primary-dark: #312e81;
+      --primary-light: #6366f1;
+      --violet: #6d28d9;
+      --primary-bg: #eef2ff;
+      --teal: #0f766e;
+      --teal-bg: #f0fdfa;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --rose: #be123c;
+      --rose-bg: #fff1f2;
+      --text: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      cursor: pointer;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+    .brand-by {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .nav-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .btn-nav {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-nav:hover { background: var(--primary-bg); color: var(--primary); border-color: #c7d2fe; }
+    .btn-nav.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-nav.primary:hover { background: var(--primary-dark); }
+
+    /* Container */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px 22px;
+      margin-bottom: 16px;
+    }
+    .hidden { display: none !important; }
+
+    /* Landing */
+    .hero-badge {
+      display: inline-block;
+      background: var(--primary-bg);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      border: 1px solid #c7d2fe;
+    }
+    .hero-title {
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1.32;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .hero-desc {
+      font-size: 14.5px;
+      color: var(--text-sub);
+      margin-bottom: 22px;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .feature-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 12px;
+    }
+    .feature-item strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .feature-item span {
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.45;
+      display: block;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14.5px;
+      color: var(--text);
+      background: var(--surface);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .field input:focus { border-color: var(--primary); }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #4338ca, #6d28d9);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 15px 18px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(67, 56, 202, 0.25);
+      transition: transform 0.12s ease, opacity 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.95; }
+    .btn-primary:active { transform: scale(0.99); }
+
+    .btn-secondary {
+      width: 100%;
+      background: var(--surface);
+      color: var(--primary);
+      border: 1.5px solid #c7d2fe;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.15s;
+    }
+    .btn-secondary:hover { background: var(--primary-bg); }
+
+    .resume-banner {
+      background: var(--amber-bg);
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: #92400e;
+    }
+    .resume-banner button {
+      background: #d97706;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Quiz */
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4338ca, #7c3aed);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .q-number {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary-light);
+      margin-bottom: 8px;
+    }
+    .q-text {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.5;
+      color: var(--text);
+      min-height: 76px;
+      margin-bottom: 22px;
+      word-break: keep-all;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      text-align: left;
+    }
+    .opt-btn:hover { border-color: #a5b4fc; background: #f8fafc; }
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-bg);
+      color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(67, 56, 202, 0.15);
+    }
+    .opt-score {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .opt-btn.selected .opt-score {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .btn-ghost {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-ghost:disabled { opacity: 0.4; cursor: not-allowed; }
+    .kbd-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Result */
+    .result-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #312e81 55%, #5b21b6 100%);
+      color: #fff;
+      border: none;
+      text-align: center;
+      padding: 30px 22px;
+    }
+    .result-who {
+      font-size: 13.5px;
+      color: #c7d2fe;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .result-code {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+    .result-title {
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .result-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ede9fe;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .result-summary {
+      font-size: 14.5px;
+      color: #e2e8f0;
+      max-width: 600px;
+      margin: 0 auto;
+      word-break: keep-all;
+    }
+
+    .sec-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .sec-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--primary-bg);
+      color: var(--primary);
+    }
+
+    /* Radar + Bars */
+    .radar-wrap {
+      max-width: 420px;
+      margin: 0 auto 18px;
+    }
+    .factor-row { margin-bottom: 14px; }
+    .factor-row:last-child { margin-bottom: 0; }
+    .factor-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+    .factor-score-pill {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-bg);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .bar-track {
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 4px;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4338ca, #7c3aed);
+      border-radius: 999px;
+    }
+    .factor-desc {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+
+    /* Lists & Cards */
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .bullet-list li {
+      position: relative;
+      padding: 11px 14px 11px 32px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--text);
+      word-break: keep-all;
+    }
+    .bullet-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 12px;
+      top: 11px;
+      font-weight: 900;
+      color: var(--primary);
+    }
+    .bullet-list.warn li {
+      background: var(--amber-bg);
+      border-color: #fde68a;
+    }
+    .bullet-list.warn li::before {
+      content: "!";
+      color: var(--amber);
+    }
+    .bullet-list.mission li {
+      background: var(--teal-bg);
+      border-color: #99f6e4;
+    }
+    .bullet-list.mission li::before {
+      content: "★";
+      color: var(--teal);
+    }
+
+    .manual-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .manual-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      background: var(--surface-soft);
+    }
+    .manual-box strong {
+      display: block;
+      font-size: 13px;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .manual-box.danger {
+      background: var(--rose-bg);
+      border-color: #fecdd3;
+    }
+    .manual-box.danger strong { color: var(--rose); }
+    .manual-box p { font-size: 14px; color: var(--text); word-break: keep-all; }
+
+    .synergy-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .synergy-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .synergy-code {
+      flex-shrink: 0;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 8px;
+      min-width: 66px;
+      text-align: center;
+    }
+    .synergy-desc { font-size: 13.5px; color: var(--text); word-break: keep-all; }
+
+    /* Excel raw box */
+    .excel-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .excel-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin: 12px 0;
+    }
+    .excel-cell {
+      background: rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 8px 4px;
+      text-align: center;
+    }
+    .excel-cell span { display: block; font-size: 11px; color: #94a3b8; font-weight: 700; }
+    .excel-cell strong { display: block; font-size: 15px; color: #fff; }
+
+    /* Action Buttons */
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .btn-act {
+      padding: 13px 14px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .btn-act:hover { background: var(--surface-soft); border-color: #94a3b8; }
+    .btn-act.indigo { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-act.indigo:hover { background: var(--primary-dark); }
+    .btn-act.teal { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .btn-act.teal:hover { background: #115e59; }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 16px 12px 28px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal {
+      background: var(--surface);
+      border-radius: 18px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-head h3 { font-size: 16px; font-weight: 800; }
+    .modal-close {
+      border: none;
+      background: var(--surface-soft);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--text-sub);
+    }
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+    }
+    .enc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .enc-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      background: var(--surface-soft);
+    }
+    .enc-card strong { color: var(--primary); font-size: 15px; }
+    .enc-card .enc-sub { font-size: 12px; font-weight: 700; color: var(--text-muted); margin: 2px 0 6px; }
+    .enc-card p { font-size: 12.5px; color: var(--text-sub); line-height: 1.48; margin-bottom: 4px; }
+
+    .share-textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--text);
+      background: var(--surface-soft);
+      resize: vertical;
+      margin: 10px 0 12px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .hero-title { font-size: 22px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .excel-grid { grid-template-columns: repeat(3, 1fr); }
+      .action-grid { grid-template-columns: 1fr; }
+      .enc-grid { grid-template-columns: 1fr; }
+      .kbd-hint { display: none; }
+      .q-text { font-size: 17px; min-height: 68px; }
+      .result-code { font-size: 32px; }
+    }
+
+    /* Print */
+    @media print {
+      .topbar, .no-print, .modal-backdrop, .toast { display: none !important; }
+      body { background: #fff; }
+      .container { max-width: 100%; padding: 0; }
+      .card { box-shadow: none; break-inside: avoid; border: 1px solid #cbd5e1; }
+      .result-hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" title="처음으로">
+        <span class="brand-title">협업 정밀 HEXACO</span>
+        <span class="brand-by">by SIO Co., Ltd.</span>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="btn-nav" id="btnOpenEnc">6대 요인 도감</button>
+        <button type="button" class="btn-nav primary" id="btnHeaderShare">검사 공유</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. LANDING VIEW -->
+    <section id="viewLanding" class="card">
+      <span class="hero-badge">신뢰 · 소통 · 실행 · 혁신 6대 요인 60문항 정밀 진단</span>
+      <h1 class="hero-title">일터에서의 깊은 성향과 신뢰의 결,<br />직장인 협업 정밀 HEXACO</h1>
+      <p class="hero-desc">
+        기존 성격 검사에 <strong>정직·겸손(H)</strong> 요인을 더해, 조직 내 신뢰와 협업 강점을 6각형 레이더 차트로 정밀하게 진단합니다. (소요 시간 약 5~7분)
+      </p>
+
+      <div id="resumeBanner" class="resume-banner hidden">
+        <span id="resumeText">이전에 진행하던 기록이 남아 있습니다.</span>
+        <div style="display:flex; gap:6px;">
+          <button type="button" id="btnResume">이어서 풀기</button>
+          <button type="button" id="btnClearSave" style="background:#64748b;">새로 시작</button>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-item">
+          <strong>6각형 정밀 레이더</strong>
+          <span>H·E·X·A·C·O 6대 요인을 1.00~5.00 점수와 6각형 그래프로 한눈에 보여줍니다.</span>
+        </div>
+        <div class="feature-item">
+          <strong>맞춤 페르소나 &amp; 설명서</strong>
+          <span>상위 강점 조합에 맞춘 협업 페르소나와 동료용 업무 사용설명서를 제공합니다.</span>
+        </div>
+        <div class="feature-item">
+          <strong>엑셀 연동 &amp; 카드 저장</strong>
+          <span>통합 비교 엑셀용 6대 수치 원클릭 복사와 고해상도 PNG 카드 저장을 지원합니다.</span>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="inputName">이름 또는 닉네임 (선택)</label>
+          <input type="text" id="inputName" placeholder="예: 홍길동" maxlength="20" />
+        </div>
+        <div class="field">
+          <label for="inputRole">직책 또는 직급 (선택)</label>
+          <input type="text" id="inputRole" placeholder="예: 팀장, 대리, 대표" maxlength="20" />
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" id="btnStart">진단 시작하기 (60문항)</button>
+      <button type="button" class="btn-secondary" id="btnLandingShare">동료 · 지인에게 이 검사 링크 공유하기</button>
+    </section>
+
+    <!-- 2. QUIZ VIEW -->
+    <section id="viewQuiz" class="card hidden">
+      <div class="progress-head">
+        <span id="progressLabel">1 / 60 문항</span>
+        <span id="remainLabel">59문항 남음</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+
+      <div class="q-number" id="qNum">Q1.</div>
+      <div class="q-text" id="qText"></div>
+
+      <div class="options" id="optionsWrap">
+        <button type="button" class="opt-btn" data-val="5"><span>아주 그렇다</span><span class="opt-score">5</span></button>
+        <button type="button" class="opt-btn" data-val="4"><span>그런 편이다</span><span class="opt-score">4</span></button>
+        <button type="button" class="opt-btn" data-val="3"><span>보통이다</span><span class="opt-score">3</span></button>
+        <button type="button" class="opt-btn" data-val="2"><span>아닌 편이다</span><span class="opt-score">2</span></button>
+        <button type="button" class="opt-btn" data-val="1"><span>전혀 아니다</span><span class="opt-score">1</span></button>
+      </div>
+
+      <div class="quiz-footer">
+        <button type="button" class="btn-ghost" id="btnPrev">← 이전 문항</button>
+        <span class="kbd-hint">PC 단축키: 숫자 1~5 선택 / ← → 이동</span>
+        <button type="button" class="btn-ghost" id="btnNext">다음 →</button>
+      </div>
+    </section>
+
+    <!-- 3. RESULT VIEW -->
+    <div id="viewResult" class="hidden">
+      <section class="card result-hero">
+        <div class="result-who" id="resWho"></div>
+        <div class="result-code" id="resCode">H · C 우세</div>
+        <div class="result-title" id="resTitle"></div>
+        <div class="result-tag" id="resTag"></div>
+        <p class="result-summary" id="resSummary"></p>
+      </section>
+
+      <section class="card">
+        <h2 class="sec-title">HEXACO 6대 요인 정밀 레이더 <span class="sec-badge">요인별 1.00 ~ 5.00점</span></h2>
+        <div class="radar-wrap" id="radarWrap"></div>
+        <div id="factorBars"></div>
+      </section>
+
+      <section class="card">
+        <h2 class="sec-title">일터에서의 핵심 슈퍼파워</h2>
+        <ul class="bullet-list" id="resPowers"></ul>
+      </section>
+
+      <section class="card">
+        <h2 class="sec-title">살짝 뼈 때리는 주의 포인트</h2>
+        <ul class="bullet-list warn" id="resCautions"></ul>
+      </section>
+
+      <section class="card">
+        <h2 class="sec-title">동료들을 위한 [나의 업무 사용설명서]</h2>
+        <div class="manual-grid">
+          <div class="manual-box">
+            <strong>이렇게 요청해 주세요</strong>
+            <p id="resAsk"></p>
+          </div>
+          <div class="manual-box">
+            <strong>피드백은 이렇게 통합니다</strong>
+            <p id="resFeedback"></p>
+          </div>
+          <div class="manual-box danger">
+            <strong>이럴 때 에너지가 확 빠집니다</strong>
+            <p id="resDrain"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="sec-title">더 멋진 협업을 위한 레벨업 미션</h2>
+        <ul class="bullet-list mission" id="resMissions"></ul>
+      </section>
+
+      <section class="card">
+        <h2 class="sec-title">팀 내 시너지 궁합 TOP 3</h2>
+        <div class="synergy-grid" id="resSynergy"></div>
+      </section>
+
+      <section class="card no-print">
+        <h2 class="sec-title">통합 비교 엑셀용 6대 요인 점수 (X~AC열)</h2>
+        <div class="excel-box">
+          <p style="font-size:12.5px; color:#cbd5e1;">아래 버튼을 누르면 <strong>H · E · X · A · C · O</strong> 순서의 6개 수치(1.00~5.00)가 복사됩니다. 통합 비교 엑셀(<code>1_원점수_입력</code> X~AC열)에 그대로 붙여넣으세요.</p>
+          <div class="excel-grid" id="excelGrid"></div>
+          <button type="button" class="btn-act teal" style="width:100%;" id="btnCopyExcel">엑셀 붙여넣기용 6개 수치 복사 (X~AC열)</button>
+        </div>
+
+        <div class="action-grid">
+          <button type="button" class="btn-act indigo" id="btnSavePng">결과 이미지 카드 저장 (PNG)</button>
+          <button type="button" class="btn-act" id="btnCopySummary">카톡 · 슬랙 공유용 요약 복사</button>
+          <button type="button" class="btn-act" id="btnPrint">A4 인쇄 / PDF 저장</button>
+          <button type="button" class="btn-act" id="btnResultShare">이 검사 링크 공유하기</button>
+        </div>
+        <button type="button" class="btn-secondary" id="btnRestart">처음부터 다시 진단하기</button>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    직장인 협업 정밀 HEXACO 진단 (60문항) · <strong>by SIO Co., Ltd.</strong>
+  </footer>
+
+  <!-- Share Modal -->
+  <div id="modalShare" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>검사 링크 공유하기</h3>
+        <button type="button" class="modal-close" data-close="modalShare">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13.5px; color:var(--text-sub);">동료나 관계사 대표님들께 아래 초대 문구와 링크를 바로 전달해 보세요.</p>
+        <div class="field" style="margin-top:12px;">
+          <label for="shareUrlInput">배포된 검사 주소 (URL)</label>
+          <input type="text" id="shareUrlInput" readonly />
+        </div>
+        <textarea id="shareMsgBox" class="share-textarea"></textarea>
+        <div class="action-grid" style="margin-top:4px;">
+          <button type="button" class="btn-act indigo" id="btnNativeShare">모바일 앱으로 바로 공유</button>
+          <button type="button" class="btn-act teal" id="btnCopyInvite">초대 문구 + 링크 복사</button>
+        </div>
+        <button type="button" class="btn-secondary" id="btnCopyUrlOnly">링크(URL)만 복사</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6-Factor Encyclopedia Modal -->
+  <div id="modalEnc" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>HEXACO 6대 요인 도감</h3>
+        <button type="button" class="modal-close" data-close="modalEnc">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="enc-grid" id="encGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const QUESTIONS = [{"id": 1, "dim": "H", "rev": false, "text": "아무도 지켜보지 않아도 회사 비품이나 비용은 정해진 기준대로 투명하게 사용한다."}, {"id": 2, "dim": "E", "rev": false, "text": "중요한 발표나 마감을 앞두고 있으면 혹시 실수할까 봐 미리 긴장되는 편이다."}, {"id": 3, "dim": "X", "rev": false, "text": "처음 만나는 거래처 사람이나 타 부서 동료에게도 편하게 먼저 말을 건넨다."}, {"id": 4, "dim": "A", "rev": false, "text": "동료가 나에게 실수했더라도 진심으로 사과하면 금방 마음을 풀고 넘어간다."}, {"id": 5, "dim": "C", "rev": false, "text": "일을 시작하기 전에 순서와 마감 시간을 미리 정리해 두고 차근차근 진행한다."}, {"id": 6, "dim": "O", "rev": false, "text": "늘 하던 방식이 있더라도 '더 새롭고 재미있는 방법은 없을까?' 자주 궁리한다."}, {"id": 7, "dim": "H", "rev": false, "text": "성과가 잘 나왔을 때 내 공만 내세우기보다 함께 고생한 동료들을 먼저 챙긴다."}, {"id": 8, "dim": "E", "rev": false, "text": "동료가 힘들어하거나 속상해하는 모습을 보면 나까지 마음이 무거워진다."}, {"id": 9, "dim": "X", "rev": false, "text": "여럿이 모여 아이디어를 나누고 떠들썩하게 협업할 때 에너지가 솟는다."}, {"id": 10, "dim": "A", "rev": false, "text": "회의에서 의견이 부딪혀도 내 주장만 고집하기보다 부드럽게 타협점을 찾는다."}, {"id": 11, "dim": "C", "rev": false, "text": "문서나 보고서를 제출하기 전에 오타나 빠진 숫자가 없는지 꼼꼼히 다시 본다."}, {"id": 12, "dim": "O", "rev": false, "text": "내 직무와 직접 관련이 없더라도 새로운 기술이나 트렌드를 배우는 게 즐겁다."}, {"id": 13, "dim": "H", "rev": true, "text": "내가 원하는 결과를 얻기 위해서라면 상대에게 살짝 듣기 좋은 빈말을 하는 건 괜찮다."}, {"id": 14, "dim": "E", "rev": true, "text": "갑작스러운 위기나 큰 실수가 터져도 심장이 뛰거나 크게 당황하는 일은 거의 없다."}, {"id": 15, "dim": "X", "rev": true, "text": "여러 사람이 모이는 회식이나 사내 행사에서는 구석에 조용히 있는 편이 편하다."}, {"id": 16, "dim": "A", "rev": true, "text": "누군가 일처리를 답답하게 하면 속으로 참지 못하고 짜증이나 불만이 금방 티가 난다."}, {"id": 17, "dim": "C", "rev": true, "text": "미리 계획해서 끝내기보다 마감 기한이 코앞에 닥쳤을 때 몰아서 처리하는 편이다."}, {"id": 18, "dim": "O", "rev": true, "text": "굳이 새로운 시도를 해서 모험하기보다, 익숙하고 검증된 방식을 유지하는 게 낫다."}, {"id": 19, "dim": "H", "rev": false, "text": "윗사람에게 잘 보이기 위해 일부러 아부하거나 속마음과 다른 칭찬을 하지 않는다."}, {"id": 20, "dim": "E", "rev": false, "text": "업무 중 힘든 일이 생기면 혼자 삭이기보다 믿을 만한 동료에게 털어놓고 위로받고 싶다."}, {"id": 21, "dim": "X", "rev": false, "text": "일터에서 대체로 밝고 활기찬 편이라 주변 사람들에게 긍정적인 기운을 준다."}, {"id": 22, "dim": "A", "rev": false, "text": "상대방이 다소 무례하게 말해도 감정적으로 맞받아치기보다 차분하게 넘기려 한다."}, {"id": 23, "dim": "C", "rev": false, "text": "귀찮고 지루한 반복 업무라도 내가 맡은 일이면 끝까지 책임지고 깔끔히 마친다."}, {"id": 24, "dim": "O", "rev": false, "text": "다소 엉뚱하거나 파격적인 제안이라도 일단 흥미를 갖고 귀 기울여 들어본다."}, {"id": 25, "dim": "H", "rev": false, "text": "직급이나 위치가 높아지더라도 특별한 대우를 바라지 않고 동료를 동등하게 대한다."}, {"id": 26, "dim": "E", "rev": false, "text": "예측하기 어려운 큰 변화나 리스크가 큰 업무를 맡으면 걱정이 앞서는 편이다."}, {"id": 27, "dim": "X", "rev": false, "text": "회의나 발표 자리에서 내 의견을 자신감 있게 말하는 것이 크게 부담스럽지 않다."}, {"id": 28, "dim": "A", "rev": false, "text": "동료의 단점이나 부족한 점보다 좋은 면을 먼저 보고 너그럽게 이해하려는 편이다."}, {"id": 29, "dim": "C", "rev": false, "text": "내 책상, 컴퓨터 폴더, 업무 메모를 체계적으로 정리해 두어야 일에 집중이 잘 된다."}, {"id": 30, "dim": "O", "rev": false, "text": "디자인, 글쓰기, 기획처럼 나만의 감각과 창의력을 발휘할 수 있는 일이 재미있다."}, {"id": 31, "dim": "H", "rev": true, "text": "솔직히 일터에서는 성실함만큼이나 남들 눈에 띄는 직함이나 번듯한 보상이 중요하다."}, {"id": 32, "dim": "E", "rev": true, "text": "힘든 일이 있어도 주변 사람에게 감정을 털어놓거나 의지할 필요를 잘 못 느낀다."}, {"id": 33, "dim": "X", "rev": true, "text": "점심시간이나 휴식 시간에는 동료와 어울리기보다 혼자 조용히 쉬는 게 훨씬 좋다."}, {"id": 34, "dim": "A", "rev": true, "text": "한번 신뢰가 깨지거나 나를 서운하게 한 동료에게는 꽤 오래 앙금이 남는 편이다."}, {"id": 35, "dim": "C", "rev": true, "text": "세세한 부분까지 일일이 신경 쓰기보다 전체적인 흐름만 맞으면 대충 넘기는 편이다."}, {"id": 36, "dim": "O", "rev": true, "text": "추상적인 아이디어나 먼 미래 이야기보다 당장 눈앞의 현실적인 일만 신경 쓰고 싶다."}, {"id": 37, "dim": "H", "rev": false, "text": "당장 손해를 조금 보더라도 편법이나 꼼수보다는 정직한 방법을 선택한다."}, {"id": 38, "dim": "E", "rev": false, "text": "오래 함께 일한 동료가 퇴사하거나 팀을 옮기게 되면 한동안 마음이 허전하다."}, {"id": 39, "dim": "X", "rev": false, "text": "새로운 프로젝트나 팀 모임에서 자연스럽게 분위기를 주도하고 말을 꺼내는 편이다."}, {"id": 40, "dim": "A", "rev": false, "text": "누군가 내 업무에 대해 비판해도 화부터 내기보다 상대 입장을 먼저 생각해 본다."}, {"id": 41, "dim": "C", "rev": false, "text": "충동적으로 결정하기보다 앞뒤 상황을 충분히 따져보고 신중하게 행동한다."}, {"id": 42, "dim": "O", "rev": false, "text": "문제가 막혔을 때 기존 매뉴얼 밖에서 의외의 해결책을 떠올리는 것을 좋아한다."}, {"id": 43, "dim": "H", "rev": false, "text": "내가 실수했을 때 핑계를 대거나 숨기지 않고 솔직하게 인정하고 수습한다."}, {"id": 44, "dim": "E", "rev": false, "text": "누군가와 갈등이 생기거나 날 선 분위기가 흐르면 오랫동안 마음이 쓰이고 피곤하다."}, {"id": 45, "dim": "X", "rev": false, "text": "스스로에 대한 믿음이 단단한 편이라 낯선 환경에서도 쉽게 주눅 들지 않는다."}, {"id": 46, "dim": "A", "rev": false, "text": "다른 사람과 일하는 방식이 달라도 '그럴 수도 있지' 하며 유연하게 맞춰준다."}, {"id": 47, "dim": "C", "rev": false, "text": "스스로 세운 목표와 품질 기준을 달성하기 위해 꾸준히 노력하는 편이다."}, {"id": 48, "dim": "O", "rev": false, "text": "다른 분야의 책, 전시, 콘텐츠를 보며 내 업무에 적용할 영감을 자주 얻는다."}, {"id": 49, "dim": "H", "rev": true, "text": "나는 남들보다 더 뛰어난 능력을 가졌으니 그에 걸맞은 특별한 대우를 받아야 마땅하다."}, {"id": 50, "dim": "E", "rev": true, "text": "동료가 개인적인 고민이나 눈물을 보여도 깊이 동요되기보다 담담하게 바라보는 편이다."}, {"id": 51, "dim": "X", "rev": true, "text": "사람들과 부딪히며 소통하는 일보다 혼자 조용히 집중해서 끝내는 일이 훨씬 편하다."}, {"id": 52, "dim": "A", "rev": true, "text": "내 의견이 논리적으로 맞다고 생각하면 상대가 기분 나빠해도 끝까지 밀어붙인다."}, {"id": 53, "dim": "C", "rev": true, "text": "가끔은 해야 할 일을 깜빡하거나 준비가 덜 된 채로 미팅에 들어갈 때가 있다."}, {"id": 54, "dim": "O", "rev": true, "text": "예술이나 창의적인 발상보다는 정해진 규칙과 매뉴얼대로 처리하는 일이 훨씬 편하다."}, {"id": 55, "dim": "H", "rev": false, "text": "거래처나 동료와의 약속에서 부당한 이익을 취할 기회가 생겨도 단호히 거절한다."}, {"id": 56, "dim": "E", "rev": false, "text": "업무 중 안전 문제나 큰 위험 요소가 보이면 남들보다 먼저 경계하고 대비한다."}, {"id": 57, "dim": "X", "rev": false, "text": "바쁘고 활기찬 일터에서 여러 사람과 호흡을 맞추며 움직일 때 보람을 느낀다."}, {"id": 58, "dim": "A", "rev": false, "text": "감정이 상하는 일이 있어도 금세 평정심을 되찾고 온화한 태도를 유지한다."}, {"id": 59, "dim": "C", "rev": false, "text": "약속 시간과 마감 기한은 어떤 일이 있어도 철저히 지키는 것이 나의 원칙이다."}, {"id": 60, "dim": "O", "rev": false, "text": "나와 전혀 다른 배경이나 가치관을 가진 동료와 일하며 새로운 시각을 배우는 게 즐겁다."}];
+    const FACTORS = {"H": {"code": "H", "name": "정직·겸손성", "eng": "Honesty-Humility", "short": "진정성 · 공정 · 투명", "highDesc": "편법이나 과시 없이 투명하고 진정성 있게 일해 조직의 신뢰 기반을 지킵니다.", "lowDesc": "성과와 보상, 경쟁 우위에 대한 야망이 뚜렷하며 전략적인 협상 감각이 뛰어납니다.", "power": "이해관계가 얽힌 상황에서도 공정하고 투명하게 처신해 동료와 거래처의 깊은 신뢰를 얻습니다.", "caution": "내 공로를 너무 겸손하게 숨기다 보면 정당한 평가나 보상을 놓칠 수 있습니다.", "ask": "숨기는 맥락 없이 솔직하고 투명하게 취지를 공유해 주시면 가장 든든하게 움직입니다.", "feedback": "정치적인 돌려 말하기보다 진심 어린 솔직함과 공정한 기준으로 대화해 주세요.", "drain": "편법과 눈치 정치, 겉과 속이 다른 아부, 공로를 가로채는 불공정한 분위기.", "mission": "겸손함은 유지하되, 내가 기여한 성과와 과정은 당당하게 기록하고 공유해 보기"}, "E": {"code": "E", "name": "정서성", "eng": "Emotionality", "short": "공감 · 리스크 감지 · 유대", "highDesc": "타인의 감정에 깊이 공감하고, 일터의 잠재적 위험 요소를 미리 감지해 대비합니다.", "lowDesc": "위기나 압박 상황에서도 감정에 흔들리지 않고 냉철하게 평정심을 유지합니다.", "power": "동료의 마음을 세심하게 살피고, 남들이 놓치기 쉬운 리스크를 미리 감지해 사고를 예방합니다.", "caution": "걱정과 부담을 미리 크게 떠안다 보니 에너지가 빨리 소모되거나 결정이 신중해질 수 있습니다.", "ask": "갑작스러운 압박보다 충분한 배경 설명과 '함께 해결하자'는 든든한 지지를 함께 주세요.", "feedback": "날 선 지적보다 따뜻한 공감과 안전한 분위기 속에서 구체적인 대안을 나눠주세요.", "drain": "차갑고 무관심한 방치, 예측 불가능한 돌발 압박, 고성과 갈등이 잦은 환경.", "mission": "걱정이 커질 때는 '지금 당장 내가 통제할 수 있는 행동 1가지'만 적어 실행하기"}, "X": {"code": "X", "name": "외향성", "eng": "eXtraversion", "short": "활력 · 소통 · 자신감", "highDesc": "밝은 에너지와 자신감으로 사람들을 연결하고 팀의 소통과 추진력을 끌어올립니다.", "lowDesc": "조용하고 차분한 몰입력을 바탕으로 혼자서도 깊이 있는 결과물을 안정적으로 만들어냅니다.", "power": "어색한 자리에서도 먼저 말을 걸고 활기를 불어넣어 협업과 대외 소통의 물꼬를 틉니다.", "caution": "사람과 대화하는 데 에너지를 많이 쓰다 보면 정작 혼자 정리할 시간이 부족해질 수 있습니다.", "ask": "혼자 틀어박혀 하는 작업보다 사람들과 소통하며 에너지를 발휘할 역할을 맡겨 주세요.", "feedback": "활기찬 인정과 격려를 먼저 전해 주시면 어떤 개선점도 긍정적으로 바로 흡수합니다.", "drain": "하루 종일 말없이 혼자 하는 고립 업무, 냉소적이고 무반응인 분위기.", "mission": "회의에서 분위기를 이끈 뒤에는 조용한 동료에게도 발언 기회를 건네며 균형 맞추기"}, "A": {"code": "A", "name": "원만성", "eng": "Agreeableness", "short": "유연함 · 관용 · 화합", "highDesc": "넓은 포용력과 부드러운 조율 능력으로 갈등을 녹이고 팀워크를 단단하게 묶습니다.", "lowDesc": "감정에 치우치지 않고 잘못된 점을 직설적으로 짚어내며 강한 기준과 추진력을 보입니다.", "power": "의견이 충돌하는 상황에서도 감정적 대립을 줄이고 모두가 수긍할 합의점을 이끌어냅니다.", "caution": "상대를 배려해 너무 양보하다 보면 꼭 필요한 기준이나 내 의견을 놓칠 수 있습니다.", "ask": "명령조보다 서로 존중하는 부드러운 대화로 요청해 주시면 기꺼이 최선을 다합니다.", "feedback": "공격적인 질책 대신 '우리 팀을 위해 이렇게 맞춰보면 어떨까요?' 식으로 제안해 주세요.", "drain": "서로 탓하고 날을 세우는 경쟁 분위기, 고집스럽고 배려 없는 일방통행.", "mission": "좋은 관계를 지키면서도 꼭 필요한 거절과 기준은 담백하고 분명하게 표현하기"}, "C": {"code": "C", "name": "성실성", "eng": "Conscientiousness", "short": "계획 · 꼼꼼함 · 완결력", "highDesc": "체계적인 계획과 끈기, 빈틈없는 디테일로 맡은 일을 끝까지 완수하는 신뢰의 엔진입니다.", "lowDesc": "틀에 얽매이지 않고 유연하며, 변화가 잦은 현장에서 즉흥적이고 빠르게 적응합니다.", "power": "약속된 마감과 품질 기준을 철저히 지켜 동료들이 가장 안심하고 일을 맡길 수 있습니다.", "caution": "완벽을 추구하다 보니 속도가 늦어지거나, 느슨한 동료의 방식에 속으로 답답해질 수 있습니다.", "ask": "명확한 목표·마감·기준을 미리 공유해 주시면 빈틈없이 체계적으로 완수합니다.", "feedback": "추상적인 말보다 구체적인 수치와 수정 포인트를 깔끔하게 짚어주시면 바로 반영합니다.", "drain": "마감 직전 잦은 번복, 기준 없이 대충 넘어가려는 태도, 무계획한 즉흥 진행.", "mission": "100점 완벽을 혼자 기다리기보다 80% 초안을 먼저 공유해 협업 속도 높이기"}, "O": {"code": "O", "name": "개방성", "eng": "Openness", "short": "창의 · 호기심 · 혁신", "highDesc": "고정관념을 깨는 신선한 발상과 왕성한 호기심으로 팀에 새로운 돌파구와 영감을 줍니다.", "lowDesc": "검증된 현실 감각과 실용성을 중시하며, 안정적인 현장 운영과 실행에 강합니다.", "power": "남들이 당연시하는 관행에 질문을 던지고, 새롭고 매력적인 기획과 개선안을 만들어냅니다.", "caution": "새로운 아이디어로 시선이 계속 옮겨가다 보면 단순 반복 마무리 작업이 지루해질 수 있습니다.", "ask": "'원래 하던 대로' 대신 '더 새롭고 나은 방법이 있을까?'라며 탐색의 여지를 주세요.", "feedback": "독창적인 시도를 먼저 재미있게 봐주신 뒤, 현실화할 조건만 함께 다듬어 주세요.", "drain": "이유 없는 매뉴얼 암기, 창의성을 막는 경직된 분위기, 끝없는 단순 반복.", "mission": "떠오른 아이디어 중 당장 실행 가능한 1개를 골라 끝까지 현실 결과물로 완성해 보기"}};
+    const PERSONAS = {"H+C": {"title": "신뢰와 완결의 정석 리더", "tag": "투명 · 원칙 · 오차 제로형", "summary": "정직한 태도와 빈틈없는 성실함이 만나 조직에서 가장 믿고 맡길 수 있는 든든한 기준점이 됩니다.", "synergy": [{"type": "X + O", "desc": "환상의 호흡 — 탄탄한 신뢰와 체계에 밝은 추진력과 창의적 아이디어를 더해줍니다."}, {"type": "A + X", "desc": "환상의 호흡 — 단단한 원칙이 차가워 보이지 않도록 따뜻한 소통과 활기를 불어넣습니다."}, {"type": "O + C", "desc": "다름의 시너지 — 안정적 완성도에 새로운 변화와 혁신의 속도를 보탤 수 있습니다."}]}, "H+A": {"title": "마음을 지키는 공정한 평화주의자", "tag": "진정성 · 포용 · 팀 화합형", "summary": "편법 없는 진심과 따뜻한 포용력으로 팀원 모두가 안심하고 기댈 수 있는 심리적 안전망을 만듭니다.", "synergy": [{"type": "C + X", "desc": "환상의 호흡 — 따뜻한 화합에 명확한 목표 추진력과 체계적인 마감력을 더해줍니다."}, {"type": "O + X", "desc": "환상의 호흡 — 안정적인 관계 기반 위에서 과감한 아이디어와 도전을 펼칠 수 있습니다."}, {"type": "C + O", "desc": "다름의 시너지 — 사람 중심의 배려에 정교한 기획과 시스템 개선이 더해집니다."}]}, "H+X": {"title": "진심으로 사람을 움직이는 청렴 소통가", "tag": "진정성 · 활력 · 신뢰 리더십형", "summary": "꾸밈없는 솔직함과 밝은 에너지가 어우러져, 말 한마디에도 깊은 설득력과 신뢰가 실리는 유형입니다.", "synergy": [{"type": "C + E", "desc": "환상의 호흡 — 밝은 소통과 추진 뒤의 디테일과 리스크를 꼼꼼히 챙겨줍니다."}, {"type": "A + C", "desc": "환상의 호흡 — 활기찬 제안을 차분한 실행과 안정적인 운영으로 완성해 줍니다."}, {"type": "O + C", "desc": "다름의 시너지 — 진정성 있는 대외 활동에 참신한 전략과 완성도를 더합니다."}]}, "H+E": {"title": "동료와 원칙을 살뜰히 지키는 수호자", "tag": "진심 · 공감 · 리스크 예방형", "summary": "올바른 가치관과 깊은 공감 능력으로 팀의 윤리적 기준과 동료들의 마음까지 세심하게 챙깁니다.", "synergy": [{"type": "X + C", "desc": "환상의 호흡 — 세심한 배려와 리스크 감지에 시원한 결단력과 실행 속도를 보태줍니다."}, {"type": "O + X", "desc": "환상의 호흡 — 신중하고 따뜻한 시선에 과감한 돌파력과 낙관적 활력을 더해줍니다."}, {"type": "A + C", "desc": "다름의 시너지 — 서로를 깊이 이해하면서도 흔들림 없는 안정적 팀워크를 만듭니다."}]}, "H+O": {"title": "올바른 혁신을 그리는 진정성 기획자", "tag": "가치 · 창의 · 본질 탐구형", "summary": "겉치레 없는 진심과 독창적인 시선으로, 사람과 조직에 진짜 의미 있는 변화를 설계합니다.", "synergy": [{"type": "C + X", "desc": "환상의 호흡 — 의미 있는 기획을 빠른 실행력과 빈틈없는 결과로 현실화해 줍니다."}, {"type": "A + C", "desc": "환상의 호흡 — 참신한 변화를 조직 안에 부드럽고 안정적으로 안착시킵니다."}, {"type": "X + A", "desc": "다름의 시너지 — 깊이 있는 아이디어를 동료와 고객에게 매력적으로 전달합니다."}]}, "C+X": {"title": "성과를 만들어내는 에너자이저 추진가", "tag": "실행 · 활력 · 목표 달성형", "summary": "빈틈없는 계획력과 넘치는 소통 에너지가 결합되어, 팀을 이끌고 실질적인 성과를 뽑아내는 엔진입니다.", "synergy": [{"type": "H + A", "desc": "환상의 호흡 — 빠른 목표 달성 과정에서 놓치기 쉬운 공정함과 팀 화합을 챙겨줍니다."}, {"type": "E + O", "desc": "환상의 호흡 — 탄탄한 실행력에 섬세한 공감과 신선한 창의적 관점을 더해줍니다."}, {"type": "A + O", "desc": "다름의 시너지 — 체계적인 추진에 유연한 호흡과 새로운 발상을 불어넣습니다."}]}, "C+A": {"title": "부드럽지만 빈틈없는 신뢰의 완결가", "tag": "성실 · 배려 · 안정 운영형", "summary": "철저한 책임감에 온화한 배려까지 겸비해, 누구와 일해도 갈등 없이 최고 품질을 만들어냅니다.", "synergy": [{"type": "X + O", "desc": "환상의 호흡 — 안정적이고 꼼꼼한 운영에 과감한 개척과 창의적 돌파구를 더해줍니다."}, {"type": "H + X", "desc": "환상의 호흡 — 묵묵한 실무 역량을 대외와 팀 전체에 활기차게 연결해 줍니다."}, {"type": "O + X", "desc": "다름의 시너지 — 탄탄한 기본기 위에서 새로운 시도와 성장을 이끌어냅니다."}]}, "C+O": {"title": "아이디어를 현실로 빚어내는 전략 설계자", "tag": "창의 · 체계 · 완성 혁신형", "summary": "기발한 발상을 머릿속에만 두지 않고 치밀한 계획과 실행으로 끝내 완성해 내는 희귀한 혁신가입니다.", "synergy": [{"type": "X + A", "desc": "환상의 호흡 — 정교한 전략과 기획에 따뜻한 소통과 대외 설득력을 더해줍니다."}, {"type": "H + A", "desc": "환상의 호흡 — 치밀한 시스템 변화가 팀원들에게 부드럽게 받아들여지도록 돕습니다."}, {"type": "X + E", "desc": "다름의 시너지 — 논리적 설계에 생생한 현장 에너지와 사람 중심 공감을 채웁니다."}]}, "C+E": {"title": "사고를 제로로 만드는 치밀한 방패", "tag": "꼼꼼 · 대비 · 안전 완결형", "summary": "잠재적 위험을 미리 읽어내는 감각과 철저한 준비성으로 팀의 실수와 리스크를 원천 차단합니다.", "synergy": [{"type": "X + O", "desc": "환상의 호흡 — 신중한 대비에 대담한 도전 정신과 밝은 추진력을 불어넣어 줍니다."}, {"type": "X + A", "desc": "환상의 호흡 — 꼼꼼함에서 오는 긴장감을 유쾌한 소통과 여유로 풀어줍니다."}, {"type": "H + X", "desc": "다름의 시너지 — 철저한 준비를 자신감 있는 대외 성과로 연결해 줍니다."}]}, "X+A": {"title": "팀을 하나로 묶는 햇살 분위기 메이커", "tag": "활력 · 화합 · 소통 중심형", "summary": "밝은 에너지와 넓은 포용력으로 어디서나 사람을 모으고, 일하고 싶은 즐거운 조직 문화를 만듭니다.", "synergy": [{"type": "C + H", "desc": "환상의 호흡 — 즐거운 협업 분위기에 탄탄한 마감 관리와 원칙을 더해 성과를 완성합니다."}, {"type": "C + O", "desc": "환상의 호흡 — 풍성한 인맥과 소통력에 정교한 기획과 시스템이 결합됩니다."}, {"type": "C + E", "desc": "다름의 시너지 — 낙관적 에너지가 놓치기 쉬운 세부 리스크를 꼼꼼히 점검해 줍니다."}]}, "X+O": {"title": "새 판을 여는 열정 아이디어 개척자", "tag": "창의 · 활력 · 변화 돌파형", "summary": "신선한 상상력과 거침없는 소통력이 만나 지루한 일터에 혁신의 바람과 새로운 기회를 일으킵니다.", "synergy": [{"type": "C + H", "desc": "환상의 호흡 — 크게 펼친 아이디어를 빈틈없는 일정·품질 관리로 완성해 줍니다."}, {"type": "C + A", "desc": "환상의 호흡 — 빠른 변화 속에서도 팀이 흔들리지 않게 안정적으로 뒷받침합니다."}, {"type": "C + E", "desc": "다름의 시너지 — 대담한 시도의 리스크를 사전에 점검해 성공 확률을 높여줍니다."}]}, "X+E": {"title": "진심과 열정으로 연결하는 공감 소통가", "tag": "열정 · 공감 · 유대 확장형", "summary": "사람에 대한 깊은 애정과 활발한 표현력으로 동료와 고객의 마음을 빠르게 여는 따뜻한 소통가입니다.", "synergy": [{"type": "C + H", "desc": "환상의 호흡 — 풍부한 감정 교류에 냉철한 기준과 체계적인 마감을 더해줍니다."}, {"type": "C + O", "desc": "환상의 호흡 — 사람 중심의 열정을 구조화된 전략과 성과로 연결해 줍니다."}, {"type": "A + C", "desc": "다름의 시너지 — 활발한 에너지를 차분하고 일관된 실행 리듬으로 받쳐줍니다."}]}, "A+O": {"title": "다름을 영감으로 바꾸는 유연한 크리에이터", "tag": "포용 · 창의 · 유연 발상형", "summary": "열린 마음과 부드러운 태도로 다양한 의견을 흡수해, 모두가 공감하는 참신한 해법을 만들어냅니다.", "synergy": [{"type": "C + X", "desc": "환상의 호흡 — 유연하고 독창적인 발상을 명확한 우선순위와 빠른 실행으로 완성합니다."}, {"type": "H + C", "desc": "환상의 호흡 — 자유로운 아이디어에 단단한 마감력과 실행 기준을 세워줍니다."}, {"type": "X + C", "desc": "다름의 시너지 — 조용히 다듬은 좋은 기획을 힘 있게 추진해 결과로 증명합니다."}]}, "A+E": {"title": "팀의 온도를 지키는 다정한 힐러", "tag": "공감 · 관용 · 배려 케어형", "summary": "동료의 작은 어려움도 먼저 알아채고 따뜻하게 감싸안아, 지친 팀에 회복력과 신뢰를 채워줍니다.", "synergy": [{"type": "C + X", "desc": "환상의 호흡 — 따뜻한 케어와 화합에 명쾌한 결단력과 목표 추진력을 더해줍니다."}, {"type": "O + X", "desc": "환상의 호흡 — 섬세한 배려에 밝은 활력과 새로운 도전 에너지를 불어넣어 줍니다."}, {"type": "H + C", "desc": "다름의 시너지 — 부드러운 관계 속에서 흔들리지 않는 업무 기준을 함께 세웁니다."}]}, "E+O": {"title": "섬세한 감각의 통찰 스토리텔러", "tag": "감수성 · 창의 · 깊이 탐구형", "summary": "남들이 스쳐 지나가는 미세한 감정과 디테일을 포착해, 마음을 울리는 독창적인 관점을 제시합니다.", "synergy": [{"type": "C + X", "desc": "환상의 호흡 — 섬세한 통찰과 아이디어를 힘 있는 실행과 성과로 현실화해 줍니다."}, {"type": "A + X", "desc": "환상의 호흡 — 깊이 있는 감각을 밝고 편안한 소통으로 팀에 자연스럽게 연결합니다."}, {"type": "H + C", "desc": "다름의 시너지 — 풍부한 감성과 발상에 흔들림 없는 일정·품질의 뼈대를 세워줍니다."}]}, "BALANCED": {"title": "어디서나 중심을 잡는 올라운더 균형가", "tag": "균형 · 적응 · 멀티 조율형", "summary": "6가지 성향이 어느 한쪽으로 치우치지 않고 고르게 발달해, 어떤 팀과 상황에서도 유연하게 빈틈을 채웁니다.", "synergy": [{"type": "C + O", "desc": "환상의 호흡 — 균형 잡힌 조율력에 뾰족한 전문성과 혁신 아이디어를 더해줍니다."}, {"type": "X + O", "desc": "환상의 호흡 — 안정적인 중심축 위에서 과감한 확장과 새로운 시도를 함께 펼칩니다."}, {"type": "H + C", "desc": "다름의 시너지 — 유연한 적응력에 단단한 원칙과 완결력이 만나 신뢰가 배가됩니다."}]}};
+    const ORDER = ["H", "E", "X", "A", "C", "O"];
+    const STORAGE_KEY = "sio_workplace_hexaco_v1";
+
+    let state = {
+      name: "",
+      role: "",
+      idx: 0,
+      answers: new Array(QUESTIONS.length).fill(null),
+      lastResult: null
+    };
+    let autoTimer = null;
+
+    function $(id) { return document.getElementById(id); }
+
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      } catch (e) {
+        showToast("복사에 실패했습니다. 텍스트를 직접 선택해 복사해 주세요.");
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          name: state.name,
+          role: state.role,
+          idx: state.idx,
+          answers: state.answers
+        }));
+      } catch (e) {}
+    }
+
+    function clearProgress() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    }
+
+    function checkSavedProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (!saved || !Array.isArray(saved.answers)) return;
+        const done = saved.answers.filter(v => v !== null).length;
+        if (done > 0 && done < QUESTIONS.length) {
+          $("resumeText").textContent = `이전에 풀던 기록이 있습니다 (${done}/${QUESTIONS.length}문항 완료).`;
+          $("resumeBanner").classList.remove("hidden");
+        }
+      } catch (e) {}
+    }
+
+    function showView(viewId) {
+      ["viewLanding", "viewQuiz", "viewResult"].forEach(id => {
+        $(id).classList.toggle("hidden", id !== viewId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[state.idx];
+      const total = QUESTIONS.length;
+      const done = state.answers.filter(v => v !== null).length;
+      const pct = Math.round(((state.idx + 1) / total) * 100);
+
+      $("progressLabel").textContent = `${state.idx + 1} / ${total} 문항`;
+      $("remainLabel").textContent = `${total - done}문항 남음`;
+      $("progressFill").style.width = `${pct}%`;
+      $("qNum").textContent = `Q${state.idx + 1}.`;
+      $("qText").textContent = q.text;
+
+      const curVal = state.answers[state.idx];
+      document.querySelectorAll("#optionsWrap .opt-btn").forEach(btn => {
+        const v = Number(btn.getAttribute("data-val"));
+        btn.classList.toggle("selected", v === curVal);
+      });
+
+      $("btnPrev").disabled = state.idx === 0;
+      $("btnNext").textContent = state.idx === total - 1 ? "결과 보기 ✓" : "다음 →";
+    }
+
+    function selectAnswer(val) {
+      clearTimeout(autoTimer);
+      state.answers[state.idx] = val;
+      saveProgress();
+      renderQuestion();
+
+      autoTimer = setTimeout(() => {
+        if (state.idx < QUESTIONS.length - 1) {
+          state.idx++;
+          renderQuestion();
+        } else {
+          finishQuiz();
+        }
+      }, 200);
+    }
+
+    function lookupPersona(k1, k2) {
+      if (PERSONAS[`${k1}+${k2}`]) return PERSONAS[`${k1}+${k2}`];
+      if (PERSONAS[`${k2}+${k1}`]) return PERSONAS[`${k2}+${k1}`];
+      return PERSONAS.BALANCED;
+    }
+
+    function finishQuiz() {
+      const firstEmpty = state.answers.findIndex(v => v === null);
+      if (firstEmpty !== -1) {
+        state.idx = firstEmpty;
+        renderQuestion();
+        showToast(`${firstEmpty + 1}번 문항에 아직 답하지 않으셨습니다.`);
+        return;
+      }
+
+      const sums = { H: 0, E: 0, X: 0, A: 0, C: 0, O: 0 };
+      QUESTIONS.forEach((q, i) => {
+        const raw = Number(state.answers[i]);
+        const scored = q.rev ? (6 - raw) : raw;
+        sums[q.dim] += scored;
+      });
+
+      const scores = {};
+      ORDER.forEach(k => {
+        scores[k] = Number((sums[k] / 10).toFixed(2));
+      });
+
+      const ranked = ORDER.map(k => ({ k, v: scores[k] })).sort((a, b) => b.v - a.v);
+      const spread = ranked[0].v - ranked[5].v;
+      const isBalanced = spread <= 0.45;
+      const top1 = ranked[0].k;
+      const top2 = ranked[1].k;
+      const low1 = ranked[5].k;
+
+      const persona = isBalanced ? PERSONAS.BALANCED : lookupPersona(top1, top2);
+      const codeLabel = isBalanced
+        ? "6요인 균형형"
+        : `${top1}(${FACTORS[top1].name}) · ${top2}(${FACTORS[top2].name})`;
+
+      state.lastResult = {
+        scores,
+        ranked,
+        top1,
+        top2,
+        low1,
+        isBalanced,
+        codeLabel,
+        persona
+      };
+      clearProgress();
+      renderResult();
+      showView("viewResult");
+    }
+
+    function renderRadarSvg(scores) {
+      const size = 380;
+      const cx = 190, cy = 190, maxR = 128;
+      const angles = ORDER.map((_, i) => -Math.PI / 2 + (Math.PI * 2 * i) / 6);
+
+      function pt(angle, r) {
+        return [cx + Math.cos(angle) * r, cy + Math.sin(angle) * r];
+      }
+
+      const rings = [1, 2, 3, 4, 5].map(lvl => {
+        const r = (lvl / 5) * maxR;
+        const pts = angles.map(a => pt(a, r).map(n => n.toFixed(1)).join(",")).join(" ");
+        return `<polygon points="${pts}" fill="none" stroke="${lvl === 3 ? "#94a3b8" : "#e2e8f0"}" stroke-width="${lvl === 3 ? "1.3" : "1"}" ${lvl === 3 ? 'stroke-dasharray="4,3"' : ""} />`;
+      }).join("");
+
+      const spokes = angles.map(a => {
+        const [x2, y2] = pt(a, maxR);
+        return `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#e2e8f0" stroke-width="1" />`;
+      }).join("");
+
+      const dataPts = ORDER.map((k, i) => {
+        const r = (scores[k] / 5) * maxR;
+        return pt(angles[i], r);
+      });
+      const polyStr = dataPts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+
+      const dots = dataPts.map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="5" fill="#4338ca" stroke="#ffffff" stroke-width="2" />`).join("");
+
+      const labels = ORDER.map((k, i) => {
+        const [lx, ly] = pt(angles[i], maxR + 30);
+        return `
+          <text x="${lx.toFixed(1)}" y="${(ly - 4).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">${k} ${FACTORS[k].name}</text>
+          <text x="${lx.toFixed(1)}" y="${(ly + 13).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="#4338ca">${scores[k].toFixed(2)}</text>
+        `;
+      }).join("");
+
+      $("radarWrap").innerHTML = `
+        <svg viewBox="0 0 ${size} ${size}" style="width:100%; height:auto; display:block;">
+          ${rings}
+          ${spokes}
+          <polygon points="${polyStr}" fill="rgba(79, 70, 229, 0.22)" stroke="#4338ca" stroke-width="2.8" />
+          ${dots}
+          ${labels}
+        </svg>
+      `;
+    }
+
+    function getLevelText(v) {
+      if (v >= 4.0) return "매우 높음";
+      if (v >= 3.4) return "높은 편";
+      if (v >= 2.7) return "균형·보통";
+      if (v >= 2.0) return "낮은 편";
+      return "매우 낮음";
+    }
+
+    function renderResult() {
+      const { scores, top1, top2, low1, codeLabel, persona } = state.lastResult;
+      const who = [state.name, state.role].filter(Boolean).join(" · ");
+
+      $("resWho").textContent = who ? `${who} 님의 직장인 협업 HEXACO` : "나의 직장인 협업 HEXACO 결과";
+      $("resCode").textContent = codeLabel;
+      $("resTitle").textContent = persona.title;
+      $("resTag").textContent = persona.tag;
+      $("resSummary").textContent = persona.summary;
+
+      renderRadarSvg(scores);
+
+      $("factorBars").innerHTML = ORDER.map(k => {
+        const f = FACTORS[k];
+        const v = scores[k];
+        const pct = Math.round((v / 5) * 100);
+        const desc = v >= 3.2 ? f.highDesc : f.lowDesc;
+        return `
+          <div class="factor-row">
+            <div class="factor-head">
+              <span>${k} · ${f.name} <small style="color:var(--text-muted); font-weight:600;">(${f.short})</small></span>
+              <span class="factor-score-pill">${v.toFixed(2)} / 5.00 · ${getLevelText(v)}</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
+            <div class="factor-desc">${desc}</div>
+          </div>
+        `;
+      }).join("");
+
+      const f1 = FACTORS[top1];
+      const f2 = FACTORS[top2];
+      const fl = FACTORS[low1];
+
+      const powers = [
+        f1.power,
+        f2.power,
+        `상대적으로 낮은 ${fl.code}(${fl.name}) 덕분에, ${fl.lowDesc}`
+      ];
+      const cautions = [
+        f1.caution,
+        f2.caution
+      ];
+      const missions = [
+        f1.mission,
+        f2.mission,
+        `가장 점수가 낮은 ${fl.code}(${fl.name}) 영역의 동료를 이해하고 협업 시 보완 파트너로 활용해 보기`
+      ];
+
+      $("resPowers").innerHTML = powers.map(p => `<li>${p}</li>`).join("");
+      $("resCautions").innerHTML = cautions.map(c => `<li>${c}</li>`).join("");
+      $("resAsk").textContent = `${f1.ask} 또한 ${f2.ask}`;
+      $("resFeedback").textContent = f1.feedback;
+      $("resDrain").textContent = `${f1.drain} / ${f2.drain}`;
+      $("resMissions").innerHTML = missions.map(m => `<li>${m}</li>`).join("");
+      $("resSynergy").innerHTML = persona.synergy.map(s => `
+        <div class="synergy-item">
+          <span class="synergy-code">${s.type}</span>
+          <span class="synergy-desc">${s.desc}</span>
+        </div>
+      `).join("");
+
+      $("excelGrid").innerHTML = ORDER.map(k => `
+        <div class="excel-cell"><span>${k}</span><strong>${scores[k].toFixed(2)}</strong></div>
+      `).join("");
+    }
+
+    function generatePngCard() {
+      if (!state.lastResult) return;
+      const { scores, top1, top2, codeLabel, persona } = state.lastResult;
+      const f1 = FACTORS[top1];
+      const f2 = FACTORS[top2];
+
+      const c = document.createElement("canvas");
+      c.width = 1080;
+      c.height = 1350;
+      const ctx = c.getContext("2d");
+
+      ctx.fillStyle = "#f1f5f9";
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      const grad = ctx.createLinearGradient(0, 0, 1080, 400);
+      grad.addColorStop(0, "#0f172a");
+      grad.addColorStop(0.6, "#312e81");
+      grad.addColorStop(1, "#5b21b6");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 390);
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#c7d2fe";
+      ctx.font = "700 26px 'Malgun Gothic', sans-serif";
+      const who = [state.name, state.role].filter(Boolean).join(" · ");
+      ctx.fillText(who ? `${who} 님의 직장인 협업 HEXACO` : "직장인 협업 정밀 HEXACO 진단 결과", 540, 82);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 54px 'Malgun Gothic', sans-serif";
+      ctx.fillText(codeLabel, 540, 168);
+
+      ctx.font = "800 38px 'Malgun Gothic', sans-serif";
+      ctx.fillText(persona.title, 540, 240);
+
+      ctx.fillStyle = "#ddd6fe";
+      ctx.font = "700 24px 'Malgun Gothic', sans-serif";
+      ctx.fillText(persona.tag, 540, 305);
+
+      // White card body
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(60, 425, 960, 820);
+
+      // Draw Radar Chart on top half of card
+      const cx = 540, cy = 625, maxR = 135;
+      const angles = ORDER.map((_, i) => -Math.PI / 2 + (Math.PI * 2 * i) / 6);
+      for (let lvl = 1; lvl <= 5; lvl++) {
+        const r = (lvl / 5) * maxR;
+        ctx.beginPath();
+        angles.forEach((a, i) => {
+          const x = cx + Math.cos(a) * r;
+          const y = cy + Math.sin(a) * r;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.closePath();
+        ctx.strokeStyle = lvl === 3 ? "#94a3b8" : "#e2e8f0";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ORDER.forEach((k, i) => {
+        const r = (scores[k] / 5) * maxR;
+        const x = cx + Math.cos(angles[i]) * r;
+        const y = cy + Math.sin(angles[i]) * r;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.closePath();
+      ctx.fillStyle = "rgba(67, 56, 202, 0.24)";
+      ctx.fill();
+      ctx.strokeStyle = "#4338ca";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      ORDER.forEach((k, i) => {
+        const lx = cx + Math.cos(angles[i]) * (maxR + 40);
+        const ly = cy + Math.sin(angles[i]) * (maxR + 36);
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "800 22px 'Malgun Gothic', sans-serif";
+        ctx.fillText(`${k} ${scores[k].toFixed(2)}`, lx, ly + 7);
+      });
+
+      // Text insights
+      ctx.textAlign = "left";
+      function drawWrap(text, x, y, maxW, lineH) {
+        const words = text.split(" ");
+        let line = "";
+        let curY = y;
+        for (let n = 0; n < words.length; n++) {
+          const test = line + words[n] + " ";
+          if (ctx.measureText(test).width > maxW && n > 0) {
+            ctx.fillText(line.trim(), x, curY);
+            line = words[n] + " ";
+            curY += lineH;
+          } else {
+            line = test;
+          }
+        }
+        ctx.fillText(line.trim(), x, curY);
+        return curY + lineH;
+      }
+
+      let y = 845;
+      ctx.fillStyle = "#4338ca";
+      ctx.font = "800 28px 'Malgun Gothic', sans-serif";
+      ctx.fillText("1. 일터에서의 핵심 슈퍼파워", 100, y);
+      y += 40;
+      ctx.fillStyle = "#1e293b";
+      ctx.font = "500 23px 'Malgun Gothic', sans-serif";
+      y = drawWrap("• " + f1.power, 100, y, 880, 34) + 6;
+      y = drawWrap("• " + f2.power, 100, y, 880, 34) + 18;
+
+      ctx.fillStyle = "#0f766e";
+      ctx.font = "800 28px 'Malgun Gothic', sans-serif";
+      ctx.fillText("2. 동료들을 위한 업무 사용설명서", 100, y);
+      y += 40;
+      ctx.fillStyle = "#1e293b";
+      ctx.font = "500 23px 'Malgun Gothic', sans-serif";
+      y = drawWrap("• 요청법: " + f1.ask, 100, y, 880, 34) + 6;
+      y = drawWrap("• 피드백: " + f1.feedback, 100, y, 880, 34);
+
+      // Footer
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#64748b";
+      ctx.font = "700 24px 'Malgun Gothic', sans-serif";
+      ctx.fillText("직장인 협업 정밀 HEXACO 진단  |  by SIO Co., Ltd.", 540, 1300);
+
+      try {
+        const a = document.createElement("a");
+        a.download = `협업HEXACO_${top1}${top2}_${state.name || "결과"}.png`;
+        a.href = c.toDataURL("image/png");
+        a.click();
+        showToast("결과 이미지 카드(PNG)가 저장되었습니다.");
+      } catch (e) {
+        showToast("이미지 저장에 실패했습니다.");
+      }
+    }
+
+    function openShareModal() {
+      let url = "";
+      try {
+        url = window.location.href;
+        if (!url.startsWith("http")) url = "배포 후 생성된 URL이 여기에 자동 표시됩니다";
+      } catch (e) {
+        url = "";
+      }
+      $("shareUrlInput").value = url;
+      $("shareMsgBox").value =
+        `[직장인 협업 정밀 HEXACO 진단 (60문항)]\n` +
+        `정직·겸손(H)을 포함한 6대 요인으로 나의 협업 스타일과 동료용 업무 사용설명서를 확인해 보세요!\n\n` +
+        `▶ 진단하기: ${url}\n` +
+        `(by SIO Co., Ltd.)`;
+      $("modalShare").classList.remove("hidden");
+    }
+
+    function initEncyclopedia() {
+      $("encGrid").innerHTML = ORDER.map(k => {
+        const f = FACTORS[k];
+        return `
+          <div class="enc-card">
+            <strong>${f.code} · ${f.name}</strong>
+            <div class="enc-sub">${f.eng} (${f.short})</div>
+            <p><strong>높을 때:</strong> ${f.highDesc}</p>
+            <p><strong>낮을 때:</strong> ${f.lowDesc}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function handlePrint() {
+      const ua = navigator.userAgent || "";
+      const isInApp = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line/i.test(ua);
+      if (isInApp) {
+        showToast("카톡·네이버 앱에서는 PDF 저장이 제한됩니다. 우측 하단 메뉴에서 Safari/기본 브라우저로 열어 이용해 주세요.");
+        return;
+      }
+      window.print();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initEncyclopedia();
+      checkSavedProgress();
+
+      $("brandHome").addEventListener("click", () => showView("viewLanding"));
+      $("btnOpenEnc").addEventListener("click", () => $("modalEnc").classList.remove("hidden"));
+      $("btnHeaderShare").addEventListener("click", openShareModal);
+      $("btnLandingShare").addEventListener("click", openShareModal);
+      $("btnResultShare").addEventListener("click", openShareModal);
+
+      document.querySelectorAll(".modal-close").forEach(btn => {
+        btn.addEventListener("click", () => $(btn.getAttribute("data-close")).classList.add("hidden"));
+      });
+      document.querySelectorAll(".modal-backdrop").forEach(bg => {
+        bg.addEventListener("click", (e) => {
+          if (e.target === bg) bg.classList.add("hidden");
+        });
+      });
+
+      $("btnStart").addEventListener("click", () => {
+        state.name = $("inputName").value.trim();
+        state.role = $("inputRole").value.trim();
+        state.idx = 0;
+        state.answers = new Array(QUESTIONS.length).fill(null);
+        clearProgress();
+        renderQuestion();
+        showView("viewQuiz");
+      });
+
+      $("btnResume").addEventListener("click", () => {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+          if (saved && Array.isArray(saved.answers)) {
+            state.name = saved.name || "";
+            state.role = saved.role || "";
+            state.answers = saved.answers;
+            const nextEmpty = state.answers.findIndex(v => v === null);
+            state.idx = nextEmpty === -1 ? QUESTIONS.length - 1 : nextEmpty;
+            $("inputName").value = state.name;
+            $("inputRole").value = state.role;
+            renderQuestion();
+            showView("viewQuiz");
+          }
+        } catch (e) {}
+      });
+
+      $("btnClearSave").addEventListener("click", () => {
+        clearProgress();
+        $("resumeBanner").classList.add("hidden");
+        showToast("이전 기록을 초기화했습니다.");
+      });
+
+      document.querySelectorAll("#optionsWrap .opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => selectAnswer(Number(btn.getAttribute("data-val"))));
+      });
+
+      $("btnPrev").addEventListener("click", () => {
+        if (state.idx > 0) {
+          state.idx--;
+          renderQuestion();
+        }
+      });
+
+      $("btnNext").addEventListener("click", () => {
+        if (state.answers[state.idx] === null) {
+          showToast("답변을 먼저 선택해 주세요.");
+          return;
+        }
+        if (state.idx < QUESTIONS.length - 1) {
+          state.idx++;
+          renderQuestion();
+        } else {
+          finishQuiz();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if ($("viewQuiz").classList.contains("hidden")) return;
+        if (["1", "2", "3", "4", "5"].includes(e.key)) {
+          selectAnswer(Number(e.key));
+        } else if (e.key === "ArrowLeft" && state.idx > 0) {
+          state.idx--;
+          renderQuestion();
+        } else if (e.key === "ArrowRight" && state.answers[state.idx] !== null) {
+          if (state.idx < QUESTIONS.length - 1) {
+            state.idx++;
+            renderQuestion();
+          } else {
+            finishQuiz();
+          }
+        }
+      });
+
+      $("btnCopyExcel").addEventListener("click", () => {
+        if (!state.lastResult) return;
+        const s = state.lastResult.scores;
+        const tabLine = ORDER.map(k => s[k].toFixed(2)).join("\t");
+        copyText(tabLine, "엑셀용 6대 요인 수치가 복사되었습니다! (X~AC열에 붙여넣기)");
+      });
+
+      $("btnCopySummary").addEventListener("click", () => {
+        if (!state.lastResult) return;
+        const { scores, top1, codeLabel, persona } = state.lastResult;
+        const who = [state.name, state.role].filter(Boolean).join(" · ");
+        const scoreLine = ORDER.map(k => `${k} ${scores[k].toFixed(2)}`).join(" · ");
+        const txt =
+          `[직장인 협업 정밀 HEXACO 결과]\n` +
+          (who ? `• 이름/직책: ${who}\n` : "") +
+          `• 유형: ${codeLabel} (${persona.title})\n` +
+          `• 핵심 강점: ${FACTORS[top1].power}\n` +
+          `• 업무 요청법: ${FACTORS[top1].ask}\n` +
+          `• 6대 점수: ${scoreLine}\n` +
+          `(by SIO Co., Ltd.)`;
+        copyText(txt, "카톡·슬랙 공유용 요약이 복사되었습니다!");
+      });
+
+      $("btnSavePng").addEventListener("click", generatePngCard);
+      $("btnPrint").addEventListener("click", handlePrint);
+      $("btnRestart").addEventListener("click", () => {
+        showView("viewLanding");
+        $("resumeBanner").classList.add("hidden");
+      });
+
+      $("btnCopyInvite").addEventListener("click", () => {
+        copyText($("shareMsgBox").value, "초대 문구와 링크가 복사되었습니다!");
+      });
+      $("btnCopyUrlOnly").addEventListener("click", () => {
+        copyText($("shareUrlInput").value, "검사 링크가 복사되었습니다!");
+      });
+      $("btnNativeShare").addEventListener("click", async () => {
+        const text = $("shareMsgBox").value;
+        const url = $("shareUrlInput").value;
+        if (navigator.share && url.startsWith("http")) {
+          try {
+            await navigator.share({ title: "직장인 협업 정밀 HEXACO 진단", text, url });
+          } catch (e) {}
+        } else {
+          copyText(text, "초대 문구가 복사되었습니다! 카톡에 바로 붙여넣으세요.");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
